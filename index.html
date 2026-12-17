@@ -314,11 +314,20 @@ header{gap:8px;padding:12px 16px;background:rgba(5,7,14,.72);border-bottom:1px s
 .live i{box-shadow:0 0 10px #22c55e}
 .tk{border-color:rgba(255,255,255,.1);background:rgba(8,11,20,.66);border-radius:11px}
 .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.gt{aspect-ratio:181/228;border:0;border-radius:0;background:transparent}
-.gt:active{transform:none}
-.gt .art{position:absolute;inset:0;display:block;padding:0}
-.gt .art img{display:block;width:100%;height:100%;object-fit:contain}
-.gt .nm{display:none}
+.gt{aspect-ratio:3/4;border-radius:18px;border-color:rgba(255,255,255,.14);background:#10101f}
+.gt .art{position:absolute;inset:0;display:block;padding:0;font-size:unset}
+.gt .art svg{display:block;width:100%;height:100%}
+.gt .nm{position:absolute;right:0;bottom:0;left:0;padding:58px 12px 13px;background:linear-gradient(180deg,transparent,rgba(5,7,14,.94))}
+.gt .nm small{color:#d0d5e0;font-size:10px;line-height:1.3}
+.gt.g1{background:radial-gradient(circle at 50% 38%,rgba(239,167,61,.38),transparent 58%),#25131c}
+.gt.g2{background:radial-gradient(circle at 50% 38%,rgba(215,75,105,.34),transparent 58%),#1c1020}
+.gt.g3{background:radial-gradient(circle at 50% 38%,rgba(80,159,220,.35),transparent 58%),#11132c}
+.gt.g4{background:radial-gradient(circle at 50% 38%,rgba(234,178,78,.32),transparent 58%),#1c1720}
+.gt .game-flag{position:absolute;top:9px;left:9px;z-index:2;display:flex;align-items:center;gap:5px;
+  padding:4px 7px;border-radius:999px;background:rgba(7,10,19,.78);border:1px solid rgba(255,255,255,.12);
+  color:#e7eaf0;font-size:8px;font-weight:800;letter-spacing:.04em}
+.gt .game-flag i{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 7px #22c55e}
+.gt:active .art{transform:scale(.985)}
 @media(min-width:560px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:760px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .ctile{gap:7px;padding:0 6px 13px;border-radius:17px;border-color:rgba(255,255,255,.11);background:rgba(9,12,20,.7)}
@@ -752,6 +761,49 @@ CASES.forEach(function(c,i){
 });
 
 /* ---------- главная ---------- */
+function modeArt(mode){
+  const u = 'g' + (++_svgUid);
+  const glow = {cases:'#ff9c36',rocket:'#6977ff',upgrade:'#ff7e42',mines:'#40bbff',click:'#ffc84f',inv:'#bd63ff'};
+  const art = {
+    cases:`<path d="M75 143 96 111h128l21 32v105H75z" fill="#9d5529" stroke="#ffd277" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M75 143h170v36H75z" fill="#e69a42" stroke="#ffe0a0" stroke-width="4"/>
+      <path d="M103 111 121 83h78l25 28" fill="#d18435" stroke="#ffd277" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="147" y="179" width="27" height="43" rx="6" fill="#ffe49a"/><circle cx="160.5" cy="197" r="6" fill="#9b552a"/>
+      <path d="m125 89 8-21m54 17 10-18" stroke="#fff1ba" stroke-width="5" stroke-linecap="round"/>`,
+    rocket:`<g transform="rotate(35 160 185)">
+      <path d="M160 75c39 30 55 74 42 129l-42 51-42-51c-13-55 3-99 42-129z" fill="#dce8ff" stroke="#82baff" stroke-width="5"/>
+      <path d="M160 80v164l42-40c13-55-3-99-42-124z" fill="#7caaff" opacity=".65"/>
+      <circle cx="160" cy="154" r="18" fill="#253b78" stroke="#e5f4ff" stroke-width="5"/>
+      <path d="m119 187-31 34 31 4 18-21m44 0 18 21 31-4-31-34" fill="#ff8758" stroke="#ffd2a1" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M142 246q18 48 36 0l-18 17z" fill="#ff9a4c"/>`,
+    upgrade:`<path d="m160 69 83 32v66c0 61-35 104-83 132-48-28-83-71-83-132v-66z" fill="#6e2448" stroke="#ffb38b" stroke-width="6" stroke-linejoin="round"/>
+      <path d="m160 85 66 25v57c0 48-26 82-66 108z" fill="#d94e74" opacity=".82"/>
+      <path d="m132 197 18 19 43-52" fill="none" stroke="#fff2bd" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`,
+    mines:`<path d="m84 131 76-42 76 42v112l-76 43-76-43z" fill="#202c61" stroke="#a9c5ff" stroke-width="5" stroke-linejoin="round"/>
+      <path d="m160 89 76 42-76 43-76-43z" fill="#425ba7" stroke="#b6ceff" stroke-width="4"/>
+      <path d="m160 174 76-43v112l-76 43z" fill="#182344" stroke="#8ba8ed" stroke-width="3"/>
+      <path d="m84 131 76 43v112l-76-43z" fill="#293765" stroke="#8ba8ed" stroke-width="3"/>
+      <path d="m126 130 34-19 34 19-34 20z" fill="#4dd8fa" stroke="#d4fbff" stroke-width="3"/>
+      <circle cx="186" cy="221" r="7" fill="#ff775e"/>`,
+    click:`<circle cx="160" cy="176" r="91" fill="#9a4c1d" stroke="#ffd57e" stroke-width="8"/>
+      <circle cx="160" cy="176" r="73" fill="#f3a83c" stroke="#fff0b0" stroke-width="5"/>
+      <circle cx="160" cy="176" r="57" fill="#d87928" stroke="#a95121" stroke-width="4"/>
+      <path d="m160 128 14 30 33 4-24 23 6 33-29-16-29 16 6-33-24-23 33-4z" fill="#fff0a8" stroke="#ffda71" stroke-width="4" stroke-linejoin="round"/>`,
+    inv:`<path d="m91 120 69-37 69 37v111l-69 39-69-39z" fill="#422756" stroke="#dcb5ff" stroke-width="5" stroke-linejoin="round"/>
+      <path d="m160 83 69 37-69 39-69-39z" fill="#8a56a9" stroke="#f0d7ff" stroke-width="4"/>
+      <path d="m160 159 69-39v111l-69 39z" fill="#342047" stroke="#c89be5" stroke-width="3"/>
+      <path d="m91 120 69 39v111l-69-39z" fill="#58366e" stroke="#c89be5" stroke-width="3"/>
+      <path d="m119 128 17-28 25 8 15 26-21 20-25-5z" fill="#67d5f3" stroke="#e1fbff" stroke-width="4" stroke-linejoin="round"/>
+      <path d="m143 199 20-31 26 15-3 31-27 18z" fill="#f39b67" stroke="#ffe0b6" stroke-width="4" stroke-linejoin="round"/>`
+  };
+  return `<svg viewBox="0 0 320 360" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+    <defs><radialGradient id="${u}" cx="50%" cy="45%" r="70%"><stop stop-color="${glow[mode]}" stop-opacity=".78"/><stop offset=".58" stop-color="${glow[mode]}" stop-opacity=".2"/><stop offset="1" stop-color="#080817" stop-opacity=".12"/></radialGradient></defs>
+    <rect width="320" height="360" fill="url(#${u})"/>
+    <circle cx="160" cy="170" r="139" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="2"/>
+    <ellipse cx="160" cy="291" rx="91" ry="15" fill="#050713" opacity=".48"/>
+    ${art[mode] || art.cases}
+    </svg>`;
+}
 function renderHome(){
   const el = $('#v-home');
   const ready = Date.now() - S.daily >= DAY;
@@ -769,11 +821,13 @@ function renderHome(){
     h += `<div class="muted" style="align-self:center;white-space:nowrap">Откройте кейс, и выпавшее появится здесь</div>`;
   }
   h += `</div>
-  <div class="game-heading"><div class="title">ОНЛАЙН-ИГРЫ</div><span class="game-count">4 ИГРЫ</span></div><div class="games">
-    <button class="gt" data-go="up" aria-label="Апгрейд"><div class="art"><img src="assets/game-cards/upgrade.png" alt=""></div></button>
-    <button class="gt" data-go="mines" aria-label="Шторм"><div class="art"><img src="assets/game-cards/storm.png" alt=""></div></button>
-    <button class="gt" data-go="rocket" aria-label="Ракета"><div class="art"><img src="assets/game-cards/rocket.png" alt=""></div></button>
-    <button class="gt" data-go="cases" aria-label="Кейсы"><div class="art"><img src="assets/game-cards/cases.png" alt=""></div></button>
+  <div class="game-heading"><div class="title">ОНЛАЙН-ИГРЫ</div><span class="game-count">6 РЕЖИМОВ</span></div><div class="games">
+    <button class="gt g1" data-go="cases"><div class="art">${modeArt('cases')}</div><span class="game-flag"><i></i>ИГРА</span><div class="nm">Кейсы</div></button>
+    <button class="gt g3" data-go="rocket"><div class="art">${modeArt('rocket')}</div><span class="game-flag"><i></i>ИГРА</span><div class="nm">Ракета</div></button>
+    <button class="gt g2" data-go="up"><div class="art">${modeArt('upgrade')}</div><span class="game-flag"><i></i>ИГРА</span><div class="nm">Апгрейд</div></button>
+    <button class="gt g3" data-go="mines"><div class="art">${modeArt('mines')}</div><span class="game-flag"><i></i>ИГРА</span><div class="nm">Мины</div></button>
+    <button class="gt g4" data-go="click"><div class="art">${modeArt('click')}</div><span class="game-flag"><i></i>ИГРА</span><div class="nm">Кликер</div></button>
+    <button class="gt g2" data-go="inv"><div class="art">${modeArt('inv')}</div><span class="game-flag"><i></i>ИГРА</span><div class="nm">Инвентарь</div></button>
   </div>`;
   el.innerHTML = h;
   const d = $('#homeDaily');
