@@ -325,7 +325,26 @@ header{gap:8px;padding:12px 16px;background:rgba(5,7,14,.72);border-bottom:1px s
 .live i{box-shadow:0 0 10px #22c55e}
 .tk{border-color:rgba(255,255,255,.1);background:rgba(8,11,20,.66);border-radius:11px}
 .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.gt{aspect-ratio:3/4;border-radius:18px;border-color:rgba(255,255,255,.14);background:#10101f}
+.gt{isolation:isolate;aspect-ratio:3/4;border-radius:18px;border-color:rgba(255,255,255,.14);background:#10101f}
+.gt::before{content:"";position:absolute;z-index:5;pointer-events:none;inset:-2px -2px auto;height:27px;border-radius:18px 18px 0 0;
+  background:
+    radial-gradient(circle at 8% 100%,#eafaff 0 6px,transparent 7px),
+    radial-gradient(circle at 20% 76%,#dff6ff 0 8px,transparent 9px),
+    radial-gradient(circle at 38% 100%,#f4fdff 0 9px,transparent 10px),
+    radial-gradient(circle at 59% 72%,#daf5ff 0 7px,transparent 8px),
+    radial-gradient(circle at 78% 92%,#effcff 0 10px,transparent 11px),
+    radial-gradient(circle at 94% 65%,#dff7ff 0 6px,transparent 7px);
+  filter:drop-shadow(0 4px 5px rgba(184,231,255,.38));opacity:.96}
+.gt-snowfall{position:absolute;z-index:4;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.gt-snowflake{position:absolute;top:-12px;color:rgba(255,255,255,.95);text-shadow:0 0 6px rgba(184,239,255,.95);
+  line-height:1;animation:gt-snowfall var(--gt-time) linear infinite;animation-delay:var(--gt-delay)}
+@keyframes gt-snowfall{
+  0%{transform:translate3d(0,-14px,0) rotate(0deg);opacity:0}
+  10%{opacity:.85}
+  55%{transform:translate3d(var(--gt-drift),120px,0) rotate(180deg)}
+  92%{opacity:.75}
+  100%{transform:translate3d(var(--gt-end),240px,0) rotate(360deg);opacity:0}
+}
 .gt .art{position:absolute;inset:0;display:block;padding:0;font-size:unset}
 .gt .art svg{display:block;width:100%;height:100%}
 .gt .nm{position:absolute;right:0;bottom:0;left:0;padding:58px 12px 13px;background:linear-gradient(180deg,transparent,rgba(5,7,14,.94))}
@@ -700,6 +719,7 @@ const cellHtml = k => `<div class="cell r-${ITEMS[k].r}"><div class="ce">${ITEMS
 /* ---------- звуки (синтез, без файлов) ---------- */
 const Snd = (function(){
   let ac = null, master = null, on = true;
+  let musicTimeout = null, musicIndex = 0;
   try{ on = localStorage.getItem('verix_snd') !== '0'; }catch(e){}
   function ctx_(){
     if(!ac){
@@ -726,10 +746,32 @@ const Snd = (function(){
     common:[523.25], rare:[523.25,659.25], epic:[523.25,659.25,783.99],
     legend:[523.25,659.25,783.99,1046.5,1318.5], mythic:[523.25,659.25,783.99,1046.5,1318.5,1568,2093]
   };
+  const JINGLE = [
+    [659.25,1],[659.25,1],[659.25,2],[659.25,1],[659.25,1],[659.25,2],
+    [659.25,1],[783.99,1],[523.25,1],[587.33,1],[659.25,3],
+    [698.46,1],[698.46,1],[698.46,1],[698.46,1],[698.46,1],[659.25,1],[659.25,1],[659.25,1],
+    [659.25,1],[587.33,1],[587.33,1],[659.25,1],[587.33,1],[783.99,3],
+    [659.25,1],[659.25,1],[659.25,2],[659.25,1],[659.25,1],[659.25,2],
+    [659.25,1],[783.99,1],[523.25,1],[587.33,1],[659.25,3]
+  ];
+  function playMusicStep(){
+    if(!on || ac && ac.state === 'closed') return;
+    const item = JINGLE[musicIndex++ % JINGLE.length];
+    if(item && item[0]) tone(item[0], 0, .28, 'triangle', .038);
+    musicTimeout = setTimeout(playMusicStep, 230 * item[1]);
+  }
   return {
     unlock(){ ctx_(); },
+    startMusic(){
+      if(!on || musicTimeout) return;
+      ctx_();
+      playMusicStep();
+    },
+    stopMusic(){
+      if(musicTimeout){ clearTimeout(musicTimeout); musicTimeout=null; }
+    },
     get on(){ return on; },
-    toggle(){ on = !on; try{ localStorage.setItem('verix_snd', on ? '1' : '0'); }catch(e){} if(on) this.pop(2); return on; },
+    toggle(){ on = !on; try{ localStorage.setItem('verix_snd', on ? '1' : '0'); }catch(e){} if(on){ this.pop(2); this.startMusic(); }else this.stopMusic(); return on; },
     tick(){ tone(1300 + Math.random()*250, 0, .035, 'square', .05); },
     thud(){ tone(150, 0, .12, 'sine', .22, 60); },
     pop(i){ tone([523.25,587.33,659.25,783.99,880,1046.5][Math.max(0, Math.min(5, i || 0))], 0, .18, 'triangle', .12); },
@@ -762,7 +804,7 @@ const Snd = (function(){
     coin(){ tone(988, 0, .08, 'square', .06); tone(1319, .07, .22, 'square', .06); }
   };
 })();
-document.addEventListener('pointerdown', function(){ Snd.unlock(); }, true);
+document.addEventListener('pointerdown', function(){ Snd.unlock(); Snd.startMusic(); }, true);
 const MAT = window.DOMMatrix || window.WebKitCSSMatrix;
 function trackTicks(el, step, ms){
   let last = null, stop = false; const t0 = performance.now();
@@ -841,6 +883,26 @@ CASES.forEach(function(c,i){
 });
 
 /* ---------- главная ---------- */
+function addCardSnow(container){
+  container.querySelectorAll('.gt').forEach(card=>{
+    if(card.querySelector('.gt-snowfall')) return;
+    const snow=document.createElement('div');
+    snow.className='gt-snowfall'; snow.setAttribute('aria-hidden','true');
+    for(let i=0;i<10;i++){
+      const flake=document.createElement('span');
+      flake.className='gt-snowflake';
+      flake.textContent=i%4===0?'❄':i%7===0?'✦':'•';
+      flake.style.left=(Math.random()*100)+'%';
+      flake.style.fontSize=(5+Math.random()*7)+'px';
+      flake.style.setProperty('--gt-time',(4.8+Math.random()*4)+'s');
+      flake.style.setProperty('--gt-delay',(-Math.random()*8)+'s');
+      flake.style.setProperty('--gt-drift',(Math.round(Math.random()*24-12))+'px');
+      flake.style.setProperty('--gt-end',(Math.round(Math.random()*20-10))+'px');
+      snow.appendChild(flake);
+    }
+    card.appendChild(snow);
+  });
+}
 function modeArt(mode){
   const u = 'g' + (++_svgUid);
   const glow = {cases:'#ff9c36',rocket:'#6977ff',upgrade:'#ff7e42',mines:'#40bbff',click:'#ffc84f',inv:'#bd63ff'};
@@ -910,6 +972,7 @@ function renderHome(){
     <button class="gt g2" data-go="inv"><div class="art">${modeArt('inv')}</div><span class="game-flag"><i></i>ИГРА</span><div class="nm">Инвентарь</div></button>
   </div>`;
   el.innerHTML = h;
+  addCardSnow(el);
   const d = $('#homeDaily');
   if(d) d.onclick = ()=>{ S.coins += DAILY; S.daily = Date.now(); persist(); toast('+'+DAILY+' ⭐','success'); renderHome(); };
   el.querySelectorAll('[data-go]').forEach(b=> b.onclick = ()=> tab(b.dataset.go));
@@ -1673,6 +1736,8 @@ window.addEventListener('offline', updateOnlineStatus);
 function start(){
   createGlobalSnow();
   updateOnlineStatus();
+  Snd.unlock();
+  Snd.startMusic();
   try{
     if(tg){
       tg.ready(); tg.expand();
