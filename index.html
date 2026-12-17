@@ -775,15 +775,8 @@ function renderHome(){
   }else{
     h += `<div class="muted" style="align-self:center;white-space:nowrap">Откройте кейс, и выпавшее появится здесь</div>`;
   }
-  h += `</div><div class="title">Выбери режим</div><div class="games">
-    <button class="gt g1" data-go="cases"><div class="art">${caseIcon('gold',120)}</div><div class="nm">Кейсы<small>${CASES.length} вариантов · открыть дроп</small></div></button>
-    <button class="gt g3" data-go="rocket"><div class="art">🚀</div><div class="nm">Ракета<small>поймай свой множитель</small></div></button>
-    <button class="gt g2" data-go="up"><div class="art">⚡</div><div class="nm">Апгрейд<small>попробуй улучшить предмет</small></div></button>
-    <button class="gt g3" data-go="mines"><div class="art">💎</div><div class="nm">Мины<small>от 3 до 20 на поле 5×5</small></div></button>
-    <button class="gt g4" data-go="click"><div class="art">🌟</div><div class="nm">Кликер<small>10 виртуальных очков за тап</small></div></button>
-    <button class="gt g4 wide" data-go="inv"><div class="art">🎒</div><div class="nm">Инвентарь<small>ценность коллекции · ${fmt(totalValue())} очков</small></div></button>
-  </div>
-  <div class="title">Виртуальные подарки · NFT-стиль</div>
+  h += `</div>
+  <div class="title">Коллекция подарков · NFT-стиль</div>
   <div class="nft-shelf">${[
     ['diamond','Алмазный знак','#50c9f5'],
     ['crown','Корона света','#f1b94e'],
@@ -793,7 +786,15 @@ function renderHome(){
     <div class="nft-art" style="--gift:${c}"><span class="nft-mark">VIRTUAL GIFT</span><span class="nft-spark s1">✦</span>
       <span class="nft-emoji">${ITEMS[k].e}</span><span class="nft-spark s2">✧</span></div>
     <div class="nft-info"><b>${n}</b><span>${fmt(ITEMS[k].v)} виртуальных очков</span></div>
-  </button>`).join('')}</div>`;
+  </button>`).join('')}</div>
+  <div class="title">Выбери режим</div><div class="games">
+    <button class="gt g1" data-go="cases"><div class="art">${caseIcon('gold',120)}</div><div class="nm">Кейсы<small>${CASES.length} вариантов · открыть дроп</small></div></button>
+    <button class="gt g3" data-go="rocket"><div class="art">🚀</div><div class="nm">Ракета<small>поймай свой множитель</small></div></button>
+    <button class="gt g2" data-go="up"><div class="art">⚡</div><div class="nm">Апгрейд<small>попробуй улучшить предмет</small></div></button>
+    <button class="gt g3" data-go="mines"><div class="art">💎</div><div class="nm">Мины<small>от 3 до 20 на поле 5×5</small></div></button>
+    <button class="gt g4" data-go="click"><div class="art">🌟</div><div class="nm">Кликер<small>10 виртуальных очков за тап</small></div></button>
+    <button class="gt g4 wide" data-go="inv"><div class="art">🎒</div><div class="nm">Инвентарь<small>ценность коллекции · ${fmt(totalValue())} очков</small></div></button>
+  </div>`;
   el.innerHTML = h;
   const d = $('#homeDaily');
   if(d) d.onclick = ()=>{ S.coins += DAILY; S.daily = Date.now(); persist(); toast('+'+DAILY+' ⭐','success'); renderHome(); };
