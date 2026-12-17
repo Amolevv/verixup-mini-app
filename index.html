@@ -269,12 +269,83 @@ nav button.on::before{content:'';position:absolute;top:0;left:30%;right:30%;heig
 .dc .m{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:5px;font-size:11px;flex-wrap:wrap}
 .dc .p{color:var(--gold);font-weight:800}
 .dc .c{color:#c7d2fe;background:rgba(255,255,255,.1);border-radius:8px;padding:1px 6px}
+
+/* Original VerixUP lobby styling. The game background above is intentionally unchanged. */
+:root{
+  --card:rgba(8,11,20,.62);--card2:rgba(18,23,34,.78);--line:rgba(229,190,115,.24);
+  --muted:#b3b8c6;--accent:#f07c45;--accent2:#d94b67;--gold:#ffd27a;
+}
+header{padding:12px 16px;background:rgba(5,7,14,.72);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(16px)}
+.brand{gap:10px;font-size:0;text-shadow:none}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;
+  background:linear-gradient(145deg,#f5bd65,#e66a43 58%,#a83255);font-size:21px;font-weight:950;color:#17100d;
+  box-shadow:0 6px 20px rgba(230,106,67,.25)}
+.brand-copy{font-size:19px;letter-spacing:-.4px}
+.brand small{font-size:11px;color:#aab1c1;margin-top:2px}
+.hr{gap:9px}
+.bal{display:flex;flex-direction:column;gap:2px;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.11);font-size:13px}
+.bal>span{font-size:8px;letter-spacing:.1em;color:#aab1c1}
+.bal b{color:var(--gold);font-size:14px}
+.bal i{font-style:normal}
+.sndbtn{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.07)}
+.view{max-width:760px;margin:0 auto;padding:14px 14px 20px;gap:14px}
+.title{font-size:11px;letter-spacing:.13em;font-weight:800;color:#d4d7e0;margin:6px 2px 0}
+.card{border-color:rgba(255,255,255,.1);border-radius:17px;background:rgba(8,11,20,.62);backdrop-filter:blur(12px)}
+.btn{background:linear-gradient(110deg,#f39a4b,#e85d55 58%,#d94b67);box-shadow:0 5px 18px rgba(218,82,82,.24)}
+.btn.gold{background:linear-gradient(110deg,#ffd981,#f1a94d);color:#28180c}
+.btn.ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.banner{min-height:152px;padding:20px;border-radius:19px;border-color:rgba(239,167,92,.35);
+  background:linear-gradient(110deg,rgba(89,39,41,.82),rgba(57,31,43,.73) 48%,rgba(24,36,47,.76))}
+.banner h2{font-size:27px}
+.banner p{color:#d8d1d1}
+.banner .bi{font-size:68px}
+.ticker{padding:4px 0 7px}
+.live{color:#d5d8e0}
+.live i{box-shadow:0 0 10px #22c55e}
+.tk{border-color:rgba(255,255,255,.1);background:rgba(8,11,20,.66);border-radius:11px}
+.games{gap:10px}
+.gt{aspect-ratio:1.55;border-radius:17px;border-color:rgba(255,255,255,.12);background:rgba(9,12,20,.64)}
+.gt .art{place-items:center end;padding:0 14px 40px 0;font-size:54px}
+.gt .art svg{width:78px;height:78px}
+.gt .nm{padding:36px 12px 12px;background:linear-gradient(180deg,transparent,rgba(5,7,12,.9))}
+.gt .nm small{color:#b9c0cc}
+.gt.g1{background:radial-gradient(circle at 78% 30%,rgba(230,148,69,.25),transparent 38%),rgba(9,12,20,.75)}
+.gt.g2{background:radial-gradient(circle at 78% 30%,rgba(204,73,100,.26),transparent 38%),rgba(9,12,20,.75)}
+.gt.g3{background:radial-gradient(circle at 78% 30%,rgba(80,159,173,.24),transparent 38%),rgba(9,12,20,.75)}
+.gt.g4{background:radial-gradient(circle at 78% 30%,rgba(234,178,78,.22),transparent 38%),rgba(9,12,20,.75)}
+.gt.wide{grid-column:auto;height:auto}
+.gt.wide .art{place-items:center end;padding:0 14px 40px 0;font-size:54px}
+.gt.wide .nm{padding:36px 12px 12px}
+.ctile{gap:7px;padding:0 6px 13px;border-radius:17px;border-color:rgba(255,255,255,.11);background:rgba(9,12,20,.7)}
+.cart{aspect-ratio:1/.76}
+.cart svg{width:82px;height:82px}
+.fl2{font-size:30px}
+.ctile .cn{font-size:14px}
+.ctile .cp{background:rgba(255,255,255,.08);font-size:13px}
+.cats button{border-color:rgba(255,255,255,.11)}
+.cats button.on{background:linear-gradient(110deg,#f39a4b,#e85d55 58%,#d94b67)}
+.sortbtn,.filters input{border-color:rgba(255,255,255,.12);background:rgba(8,11,20,.76)}
+nav{background:rgba(5,7,14,.86);border-top-color:rgba(255,255,255,.1);backdrop-filter:blur(18px)}
+nav button{color:#9299a8}
+nav button.on{color:#fff}
+nav button.on::before{background:linear-gradient(90deg,#f3a94f,#e45b5b)}
+.foot{max-width:760px;margin:0 auto;color:#a7adba}
+.modal{backdrop-filter:blur(6px)}
+.sheet{background:rgba(12,15,24,.97);border-color:rgba(255,255,255,.14)}
+@media(max-width:380px){
+  .brand-copy{font-size:17px}
+  .brand-mark{width:34px;height:34px}
+  .bal{padding:5px 9px}
+  .bal>span{font-size:7px}
+  .games{gap:8px}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">Verix<b>UP</b><small id="uname">Игрок</small></div>
-  <div class="hr"><button class="sndbtn" id="snd" aria-label="Звук">🔊</button><div class="bal">⭐ <b id="bal">0</b></div></div>
+  <div class="brand"><span class="brand-mark">V</span><span class="brand-copy">Verix<b>UP</b><small id="uname">Игрок</small></span></div>
+  <div class="hr"><button class="sndbtn" id="snd" aria-label="Звук">🔊</button><div class="bal"><span>ВИРТУАЛЬНЫЙ БАЛАНС</span><b>⭐ <i id="bal">0</i></b></div></div>
 </header>
 
 <section id="v-home" class="view"></section>
@@ -339,7 +410,7 @@ nav button.on::before{content:'';position:absolute;top:0;left:30%;right:30%;heig
 
 <section id="v-inv" class="view" hidden></section>
 
-<div class="foot">Игра для развлечения. Звёзды и предметы в игре виртуальные. Это не Telegram Stars: их нельзя купить, обменять или вывести.</div>
+<div class="foot">Развлекательная игра на виртуальные очки. Это не Telegram Stars: очки и предметы нельзя купить, обменять или вывести.</div>
 
 <nav>
   <button data-t="home" class="on"><b>🏠</b>Главная</button>
@@ -632,23 +703,23 @@ function renderHome(){
   const ready = Date.now() - S.daily >= DAY;
   let h = '';
   if(ready){
-    h += `<div class="banner"><div><h2>Подарок<br>дня</h2><p>+${DAILY} ⭐ каждый день</p><button class="btn gold" id="homeDaily">Забрать</button></div><div class="bi">🎁</div></div>`;
+    h += `<div class="banner"><div><h2>Бонус<br>дня</h2><p>Забери ${DAILY} виртуальных очков</p><button class="btn gold" id="homeDaily">Получить бонус</button></div><div class="bi">🎁</div></div>`;
   }else{
     const left = DAY - (Date.now() - S.daily), hh = Math.floor(left/36e5), mm = Math.floor(left%36e5/6e4);
-    h += `<div class="banner"><div><h2>Удачной<br>игры!</h2><p>Следующий бонус через ${hh} ч ${mm} мин</p></div><div class="bi">🏆</div></div>`;
+    h += `<div class="banner"><div><h2>Твоя игра.<br>Твой темп.</h2><p>Новый бонус через ${hh} ч ${mm} мин</p></div><div class="bi">🏆</div></div>`;
   }
-  h += `<div class="ticker"><div class="live"><i></i>МОИ ДРОПЫ</div>`;
+  h += `<div class="ticker"><div class="live"><i></i>ПОСЛЕДНИЕ ДРОПЫ</div>`;
   if(S.hist.length){
     h += S.hist.map(k=>`<div class="tk r-${ITEMS[k].r}"><span class="ie">${ITEMS[k].e}</span><b>${ITEMS[k].n}</b></div>`).join('');
   }else{
     h += `<div class="muted" style="align-self:center;white-space:nowrap">Откройте кейс, и выпавшее появится здесь</div>`;
   }
-  h += `</div><div class="title">Игры</div><div class="games">
-    <button class="gt g4 wide" data-go="click"><div class="art">🌟</div><div class="nm">Кликер<small>10 ⭐ за каждый тап</small></div></button>
-    <button class="gt g1" data-go="cases"><div class="art">${caseIcon('gold',120)}</div><div class="nm">Кейсы<small>${CASES.length} шт.</small></div></button>
-    <button class="gt g2" data-go="up"><div class="art">⚡</div><div class="nm">Апгрейд<small>улучши предмет</small></div></button>
-    <button class="gt g3" data-go="rocket"><div class="art">🚀</div><div class="nm">Ракета<small>забери до взрыва</small></div></button>
-    <button class="gt g4" data-go="inv"><div class="art">🎒</div><div class="nm">Инвентарь<small>${fmt(totalValue())} ⭐</small></div></button>
+  h += `</div><div class="title">Выбери режим</div><div class="games">
+    <button class="gt g1" data-go="cases"><div class="art">${caseIcon('gold',120)}</div><div class="nm">Кейсы<small>${CASES.length} вариантов · открыть дроп</small></div></button>
+    <button class="gt g3" data-go="rocket"><div class="art">🚀</div><div class="nm">Ракета<small>поймай свой множитель</small></div></button>
+    <button class="gt g2" data-go="up"><div class="art">⚡</div><div class="nm">Апгрейд<small>попробуй улучшить предмет</small></div></button>
+    <button class="gt g4" data-go="click"><div class="art">🌟</div><div class="nm">Кликер<small>10 виртуальных очков за тап</small></div></button>
+    <button class="gt g4 wide" data-go="inv"><div class="art">🎒</div><div class="nm">Инвентарь<small>ценность коллекции · ${fmt(totalValue())} очков</small></div></button>
   </div>`;
   el.innerHTML = h;
   const d = $('#homeDaily');
