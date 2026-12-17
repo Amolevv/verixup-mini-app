@@ -340,6 +340,50 @@ nav button.on::before{background:linear-gradient(90deg,#f3a94f,#e45b5b)}
   .bal>span{font-size:7px}
   .games{gap:8px}
 }
+.nft-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.nft-card{min-width:0;overflow:hidden;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:15px;
+  background:rgba(8,11,20,.72);color:var(--text);text-align:left;font-family:inherit}
+.nft-art{--gift:#a855f7;position:relative;display:grid;place-items:center;aspect-ratio:.86;
+  overflow:hidden;background:radial-gradient(circle at 50% 42%,var(--gift),transparent 58%),linear-gradient(150deg,#302447,#090b14 82%)}
+.nft-art::before,.nft-art::after{content:"";position:absolute;border:1px solid var(--gift);opacity:.55;
+  border-radius:50%;width:70%;aspect-ratio:1;transform:rotate(-25deg) scaleY(.55)}
+.nft-art::after{width:88%;transform:rotate(38deg) scaleY(.5);opacity:.55}
+.nft-art .nft-emoji{position:relative;z-index:1;font-size:clamp(34px,10vw,62px);filter:drop-shadow(0 8px 12px #000b)}
+.nft-art .nft-mark{position:absolute;z-index:1;top:8px;left:8px;padding:3px 6px;border-radius:999px;
+  background:#080b14bd;color:#f5d89d;font-size:8px;font-weight:900;letter-spacing:.08em}
+.nft-art .nft-spark{position:absolute;color:#fff4c4;text-shadow:0 0 12px var(--gift);font-size:16px}
+.nft-art .nft-spark.s1{top:22%;right:17%}.nft-art .nft-spark.s2{bottom:22%;left:17%;font-size:11px}
+.nft-info{display:flex;flex-direction:column;gap:3px;padding:8px}
+.nft-info b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nft-info span{font-size:10px;color:var(--gold)}
+.mine-panel{display:flex;flex-direction:column;gap:12px}
+.mine-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mine-top h1{margin:0;font-size:25px}
+.mine-top p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.mine-mult{padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.07);text-align:right}
+.mine-mult span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.08em}
+.mine-mult b{display:block;color:var(--gold);font-size:20px}
+.mine-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mine-field{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:11px}
+.mine-field input,.mine-field select{min-width:0;width:100%;height:44px;padding:0 11px;border:1px solid rgba(255,255,255,.13);
+  border-radius:11px;background:rgba(8,11,20,.8);color:var(--text);font:inherit;font-size:15px}
+.mine-field select{appearance:none}
+.mine-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.mine-cell{aspect-ratio:1;min-width:0;border:1px solid rgba(255,255,255,.13);border-bottom:3px solid rgba(240,124,69,.65);
+  border-radius:12px;background:linear-gradient(145deg,rgba(49,42,59,.92),rgba(17,19,29,.94));color:#fff;
+  font-size:clamp(19px,6vw,29px);box-shadow:inset 0 1px 0 #ffffff12}
+.mine-cell:not(:disabled):active{transform:scale(.94)}
+.mine-cell.safe{background:linear-gradient(145deg,rgba(38,93,76,.9),rgba(14,36,34,.96));border-bottom-color:#55d4a0}
+.mine-cell.boom{background:linear-gradient(145deg,rgba(145,52,61,.9),rgba(50,19,27,.96));border-bottom-color:#ff6975}
+.mine-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mine-note{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.045);color:#aeb5c2;font-size:11px;line-height:1.45}
+nav button{min-width:0}
+@media(max-width:420px){
+  .nft-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nft-art{aspect-ratio:1.25}
+  nav button{font-size:9px;padding-top:7px}
+  nav button b{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -391,6 +435,8 @@ nav button.on::before{background:linear-gradient(90deg,#f3a94f,#e45b5b)}
 
 <section id="v-case" class="view" hidden></section>
 
+<section id="v-mines" class="view" hidden></section>
+
 <section id="v-click" class="view" hidden>
   <div class="ck">
     <div class="stat">
@@ -418,6 +464,7 @@ nav button.on::before{background:linear-gradient(90deg,#f3a94f,#e45b5b)}
   <button data-t="cases"><b>📦</b>Кейсы</button>
   <button data-t="up"><b>⚡</b>Апгрейд</button>
   <button data-t="rocket"><b>🚀</b>Ракета</button>
+  <button data-t="mines"><b>💣</b>Мины</button>
   <button data-t="inv"><b>🎒</b>Инвентарь</button>
 </nav>
 
@@ -452,13 +499,15 @@ const ITEMS = {
   console:{n:'Приставка',e:'🎮',v:3000,r:'legend'},
   car:{n:'Спорткар',e:'🏎️',v:8000,r:'mythic'},
   crown:{n:'Корона',e:'👑',v:30000,r:'mythic'},
-  galaxy:{n:'Галактика',e:'🌌',v:60000,r:'mythic'}
+  galaxy:{n:'Галактика',e:'🌌',v:60000,r:'mythic'},
+  phoenix:{n:'Феникс',e:'🪶',v:90000,r:'mythic'},
+  comet:{n:'Комета',e:'☄️',v:150000,r:'mythic'}
 };
 const RAR = {common:'Обычный',rare:'Редкий',epic:'Эпический',legend:'Легендарный',mythic:'Мифический'};
 const CASES = [
   {id:'start',n:'Бомж',e:'📦',price:100,drops:{candy:30,bear:30,heart:22,rose:11,cake:5,champ:2}},
   {id:'gold',n:'Золотой',e:'🎁',price:500,drops:{rose:36,cake:30,champ:18,rocket:11,cup:4.5,ring:0.5}},
-  {id:'royal',n:'Королевский',e:'👑',price:2000,drops:{champ:30,rocket:34,cup:24,ring:9,diamond:3}}
+  {id:'royal',n:'Королевский',e:'👑',price:2000,drops:{champ:30,rocket:34,cup:24,ring:9,diamond:3,galaxy:1.2,phoenix:0.6,comet:0.2}}
 ];
 const ORDER = Object.keys(ITEMS).sort((a,b)=>ITEMS[a].v-ITEMS[b].v);
 
@@ -499,7 +548,7 @@ function caseSvg(id,size){
 }
 
 /* ---------- состояние ---------- */
-let S = {coins:START, inv:{}, daily:0, opened:0, hist:[], rh:[], taps:0};
+let S = {coins:START, inv:{}, daily:0, opened:0, hist:[], rh:[], taps:0, minesRound:null};
 let saveTimer = null;
 
 function sanitize(){
@@ -513,6 +562,17 @@ function sanitize(){
   S.rh = S.rh.map(Number).filter(v=> isFinite(v) && v >= 1).slice(0,15);
   S.hist = S.hist.filter(k=> ITEMS[k]).slice(0,12);
   Object.keys(S.inv).forEach(k=>{ if(!ITEMS[k] || !(S.inv[k] > 0)) delete S.inv[k]; });
+  const mr = S.minesRound;
+  if(mr && typeof mr === 'object' && !Array.isArray(mr)){
+    const mines = Math.floor(+mr.mines);
+    const mineCells = Array.isArray(mr.mineCells) ? [...new Set(mr.mineCells.map(Number).filter(x=>Number.isInteger(x) && x >= 0 && x < 25))] : [];
+    const revealed = Array.isArray(mr.revealed) ? [...new Set(mr.revealed.map(Number).filter(x=>Number.isInteger(x) && x >= 0 && x < 25))] : [];
+    const status = ['playing','lost','cashed'].includes(mr.status) ? mr.status : '';
+    if(mines >= 3 && mines <= 20 && mineCells.length === mines && status && +mr.bet > 0 &&
+      (status !== 'playing' || revealed.every(x=>!mineCells.includes(x)))){
+      S.minesRound = {bet:Math.floor(+mr.bet),mines,mineCells,revealed,status,payout:Math.max(0,Math.floor(+mr.payout || 0))};
+    }else S.minesRound = null;
+  }else S.minesRound = null;
 }
 function saveNow(){
   const s = JSON.stringify(S);
@@ -655,11 +715,12 @@ function trackAngle(el, ms){
 /* ---------- вкладки ---------- */
 function tab(t){
   document.querySelectorAll('nav button').forEach(b=> b.classList.toggle('on', b.dataset.t === t));
-  ['home','click','cases','case','up','rocket','inv'].forEach(x=> $('#v-'+x).hidden = (x !== t));
+  ['home','click','cases','case','up','rocket','mines','inv'].forEach(x=> $('#v-'+x).hidden = (x !== t));
   if(t === 'home') renderHome();
   if(t === 'cases') renderCases();
   if(t === 'up') renderUp();
   if(t === 'inv') renderInv();
+  if(t === 'mines') renderMines();
   if(t === 'rocket') kick();
   if(t === 'click') renderClick();
   haptic('light');
@@ -718,9 +779,21 @@ function renderHome(){
     <button class="gt g1" data-go="cases"><div class="art">${caseIcon('gold',120)}</div><div class="nm">Кейсы<small>${CASES.length} вариантов · открыть дроп</small></div></button>
     <button class="gt g3" data-go="rocket"><div class="art">🚀</div><div class="nm">Ракета<small>поймай свой множитель</small></div></button>
     <button class="gt g2" data-go="up"><div class="art">⚡</div><div class="nm">Апгрейд<small>попробуй улучшить предмет</small></div></button>
+    <button class="gt g3" data-go="mines"><div class="art">💎</div><div class="nm">Мины<small>от 3 до 20 на поле 5×5</small></div></button>
     <button class="gt g4" data-go="click"><div class="art">🌟</div><div class="nm">Кликер<small>10 виртуальных очков за тап</small></div></button>
     <button class="gt g4 wide" data-go="inv"><div class="art">🎒</div><div class="nm">Инвентарь<small>ценность коллекции · ${fmt(totalValue())} очков</small></div></button>
-  </div>`;
+  </div>
+  <div class="title">Виртуальные подарки · NFT-стиль</div>
+  <div class="nft-shelf">${[
+    ['diamond','Алмазный знак','#50c9f5'],
+    ['crown','Корона света','#f1b94e'],
+    ['phoenix','Перо феникса','#ef7957'],
+    ['comet','Комета Verix','#a775f2']
+  ].map(([k,n,c])=>`<button class="nft-card" data-go="cases" aria-label="Посмотреть кейсы с подарком ${n}">
+    <div class="nft-art" style="--gift:${c}"><span class="nft-mark">VIRTUAL GIFT</span><span class="nft-spark s1">✦</span>
+      <span class="nft-emoji">${ITEMS[k].e}</span><span class="nft-spark s2">✧</span></div>
+    <div class="nft-info"><b>${n}</b><span>${fmt(ITEMS[k].v)} виртуальных очков</span></div>
+  </button>`).join('')}</div>`;
   el.innerHTML = h;
   const d = $('#homeDaily');
   if(d) d.onclick = ()=>{ S.coins += DAILY; S.daily = Date.now(); persist(); toast('+'+DAILY+' ⭐','success'); renderHome(); };
@@ -1013,6 +1086,102 @@ function renderInv(){
   el.querySelectorAll('[data-all]').forEach(b=> b.onclick = ()=>{ const k = b.dataset.all, n = S.inv[k]; takeItem(k,n); S.coins += ITEMS[k].v*n; persist(); haptic('light'); renderInv(); });
   const sa = $('#sellAll');
   if(sa) sa.onclick = ()=> confirmDlg('Продать все предметы?', ()=>{ S.coins += totalValue(); S.inv = {}; persist(); toast('Всё продано','success'); renderInv(); });
+}
+
+/* ---------- мины (только виртуальные очки) ---------- */
+const MINE_CELLS = 25, MINE_EDGE = .04;
+let MINE_COUNT = 5;
+function mineMultiplier(round){
+  const opened = round.revealed.length;
+  let chance = 1;
+  for(let i = 0; i < opened; i++) chance *= (MINE_CELLS - round.mines - i) / (MINE_CELLS - i);
+  return chance > 0 ? (1 - MINE_EDGE) / chance : 0;
+}
+function settleMines(){
+  const round = S.minesRound;
+  if(!round || round.status !== 'playing' || !round.revealed.length) return;
+  round.payout = Math.floor(round.bet * mineMultiplier(round));
+  round.status = 'cashed';
+  S.coins += round.payout;
+  persist(); haptic('success'); Snd.win();
+  renderMines();
+}
+function renderMines(){
+  const el = $('#v-mines'), round = S.minesRound;
+  const active = !!round && round.status === 'playing';
+  const count = active ? round.mines : MINE_COUNT;
+  const multiplier = active ? mineMultiplier(round) : 1;
+  let result = '';
+  if(round && round.status === 'lost'){
+    result = `<div class="mine-note">Мина! Ставка проиграна. Здесь используются только виртуальные очки.</div>`;
+  }else if(round && round.status === 'cashed'){
+    result = `<div class="mine-note">Раунд завершён: ×${mineMultiplier(round).toFixed(2)} · получено ${fmt(round.payout)} виртуальных очков.</div>`;
+  }else if(active){
+    result = `<div class="mine-note">Открыто ${round.revealed.length} из ${MINE_CELLS-count} безопасных клеток. Потенциальный возврат: ${fmt(Math.floor(round.bet*multiplier))} очков.</div>`;
+  }
+  const tiles = Array.from({length:MINE_CELLS},(_,i)=>{
+    const revealed = !!round && round.revealed.includes(i);
+    const mine = !!round && round.mineCells.includes(i);
+    const showMine = !!round && round.status !== 'playing' && mine;
+    const safe = revealed && !mine;
+    return `<button class="mine-cell ${safe?'safe':''} ${showMine?'boom':''}" data-mine-cell="${i}"
+      ${!active || revealed ? 'disabled' : ''} aria-label="${safe?'Алмаз':showMine?'Мина':'Закрытая клетка'}">
+      ${safe?'💎':showMine?'💣':revealed?'💥':'◆'}</button>`;
+  }).join('');
+  el.innerHTML = `<div class="card mine-panel">
+    <div class="mine-top"><div><h1>Мины</h1><p>Открывай кристаллы, обходи мины</p></div>
+      <div class="mine-mult"><span>Множитель</span><b>${multiplier.toFixed(2)}×</b></div></div>
+    ${result}
+    <div class="mine-controls">
+      <label class="mine-field">Ставка · виртуальные очки
+        <input id="mineBet" type="number" inputmode="numeric" min="10" step="1" value="${active?round.bet:50}" ${active?'disabled':''}>
+      </label>
+      <label class="mine-field">Количество мин · 3–20
+        <select id="mineCount" ${active?'disabled':''}>${Array.from({length:18},(_,i)=>i+3)
+          .map(n=>`<option value="${n}" ${n===count?'selected':''}>${n} мин</option>`).join('')}</select>
+      </label>
+    </div>
+    <div class="qchips">${[10,50,100,'Макс'].map(n=>`<button type="button" data-mine-bet="${n}" ${active?'disabled':''}>${n}</button>`).join('')}</div>
+    <div class="mine-grid">${tiles}</div>
+    <div class="mine-actions">
+      <button class="btn big" id="mineStart" ${active?'disabled':''}>Начать раунд</button>
+      <button class="btn big gold" id="mineCashout" ${!active || !round.revealed.length?'disabled':''}>Забрать ${active?fmt(Math.floor(round.bet*multiplier)):'выигрыш'}</button>
+    </div>
+    <div class="mine-note">Поле 5×5 · чем больше мин, тем выше множитель и риск. Выигрыши, ставки и подарки — только виртуальные, не Telegram Stars и не реальные NFT.</div>
+  </div>`;
+  const countInput = $('#mineCount');
+  countInput.onchange = ()=>{ MINE_COUNT = Math.max(3,Math.min(20,Math.floor(+countInput.value)||5)); renderMines(); };
+  const betInput = $('#mineBet');
+  el.querySelectorAll('[data-mine-bet]').forEach(button=> button.onclick = ()=>{
+    betInput.value = button.dataset.mineBet === 'Макс' ? Math.max(0,S.coins) : button.dataset.mineBet;
+  });
+  $('#mineStart').onclick = ()=>{
+    const bet = Math.floor(+betInput.value || 0);
+    if(bet < 10){ toast('Минимальная ставка — 10 виртуальных очков','error'); return; }
+    if(bet > S.coins){ toast('Не хватает виртуальных очков','error'); return; }
+    const nums = Array.from({length:MINE_CELLS},(_,i)=>i);
+    for(let i = nums.length-1; i > 0; i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [nums[i],nums[j]] = [nums[j],nums[i]];
+    }
+    const mines = Math.max(3,Math.min(20,Math.floor(+countInput.value)||5));
+    S.coins -= bet;
+    S.minesRound = {bet,mines,mineCells:nums.slice(0,mines).sort((a,b)=>a-b),revealed:[],status:'playing',payout:0};
+    MINE_COUNT = mines; persist(); haptic('medium'); renderMines();
+  };
+  $('#mineCashout').onclick = settleMines;
+  el.querySelectorAll('[data-mine-cell]').forEach(button=> button.onclick = ()=>{
+    const current = S.minesRound, index = +button.dataset.mineCell;
+    if(!current || current.status !== 'playing' || current.revealed.includes(index)) return;
+    current.revealed.push(index);
+    if(current.mineCells.includes(index)){
+      current.status = 'lost'; persist(); haptic('error'); Snd.fail(); renderMines();
+      return;
+    }
+    Snd.pop(2); haptic('light');
+    if(current.revealed.length === MINE_CELLS-current.mines) settleMines();
+    else { persist(); renderMines(); }
+  });
 }
 
 /* ---------- ракета ---------- */
